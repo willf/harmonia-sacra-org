@@ -7,6 +7,11 @@
     <note date="2008-06-01" author="Will Fitzgerald">
       Example note. Copy and edit for further notes.  
     </note>
+    <note date="2026-12-31" author="Will Fitzgerald">
+      Jeremiah Ledbetter reported the missing Horton entry on December 29,
+      2026. Separate Radnor (322t) from Horton (322b), as confirmed by Will
+      Fitzgerald, and remove the incorrect Radnor author attribution.
+    </note>
   </changelog>
   <tune>
     <Page>53</Page>
@@ -6204,11 +6209,25 @@
     <AltName></AltName>
     <Composer></Composer>
     <ComposerDate>1851 (s)</ComposerDate>
-    <ComposerNotes>in Joseph Funk's Harmonia Sacra, 5th ed.,
-    322b</ComposerNotes>
-    <Author>Horton</Author>
-    <AuthorDate>7,7,7,7.</AuthorDate>
-    <AuthorNotes>SDMDDLS SFRMDLSTLS</AuthorNotes>
+    <ComposerNotes>in Joseph Funk's Harmonia Sacra, 5th ed.</ComposerNotes>
+    <Author></Author>
+    <AuthorDate></AuthorDate>
+    <AuthorNotes></AuthorNotes>
+  </tune>
+  <tune>
+    <Page>322b</Page>
+    <Tune>Horton</Tune>
+    <Metre>7,7,7,7.</Metre>
+    <Doremi>SDMDDLS SFRMDLSTLS</Doremi>
+    <Firstline>Lord we come before thee now</Firstline>
+    <AltName></AltName>
+    <Composer>Wartensee, Xaver Schnyder von</Composer>
+    <ComposerDate>1867</ComposerDate>
+    <ComposerNotes>von Wartensee (1786-1868); in Joseph Funk's
+    Harmonia Sacra, 12th ed., 1867.</ComposerNotes>
+    <Author>Hammond, William</Author>
+    <AuthorDate>1745</AuthorDate>
+    <AuthorNotes>Hammond (1719-1783); in his Psalms and Hymns, 1745.</AuthorNotes>
   </tune>
   <tune>
     <Page>323</Page>
