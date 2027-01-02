@@ -12,7 +12,7 @@
   </div>
 <% lyrics_path = "lyrics/#{File.basename(@filename, '.html')}.txt" %>
 <% if File.file?(sf(lyrics_path)) %>
-<div class="lyrics">
+<div class="lyrics" id="lyrics">
   <h3><a href="<%= lyrics_path %>">Lyrics</a></h3>
 <% File.read(sf(lyrics_path), encoding: 'UTF-8').split(/\n\n+/).drop(1).each do |verse| %>
   <p><%= verse.lines.map { |line| line.strip == '[chorus]' ? '<strong>Chorus</strong>' : CGI.escapeHTML(line.strip) }.join("<br />\n    ") %></p>
