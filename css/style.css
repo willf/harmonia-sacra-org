@@ -131,11 +131,11 @@ a:focus-visible {
 #left p {
     line-height: 1.4;
 }
-#main > ul:not(.minutes-index) li {
+#main > ul li {
     line-height: 1.3;
     padding-block: 0.1rem;
 }
-#main > ul:not(.minutes-index) li:hover {
+#main > ul li:hover {
     background-color: #faf7f2;
 }
 .lyrics p {
