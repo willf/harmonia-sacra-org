@@ -2,7 +2,7 @@ body {
 	/* font-family:arial, verdana, helvetica, sans-serif; */
 	font-family: Georgia, 'Times New Roman', Times, serif;
 	font-size:14px;
-	cursor:default;
+	color: #292521;
 	background-color:#FFFFFF
 }
 * {
@@ -50,7 +50,8 @@ h1.title {
 }
 h2 {
 	font-size:15px;
-	color:gray;
+	color:#625d58;
+	line-height:1.4;
 	font-weight:300;
 	background-color:#FFFFFF;
 }
@@ -73,7 +74,7 @@ h3.title {
 	float:left;
 	width:130px;
 	background-color:#FFFFFF;
-	color:black;
+	color: inherit;
 }
 
 #main {
@@ -82,7 +83,7 @@ h3.title {
 	border-left	: 1px solid silver;
 }
 p {
-	color:black;
+	color: inherit;
 	background-color:#FFFFFF;
 	line-height:20px;
 	padding:5px;
@@ -91,34 +92,64 @@ p.subtitle {
   text-align: center;
 }
 ul, ol {
-	color:black;
+	color: inherit;
 	background-color:#FFFFFF;
 	line-height: 18px;
 	padding:15px;
 }
 a {
-	color:#333333;
-	background-color:#FFFFFF;
-	text-decoration:none;
+    color: #76382e;
+    text-underline-offset: 0.16em;
 }
-a:hover {
-	color:#333333;
-	background-color:#FFFFFF;
-	text-decoration:underline;
+a:hover, a:focus-visible, #main p a {
+    text-decoration: underline;
+}
+#main p:has(audio) {
+    line-height: 1.75;
+    text-wrap: balance;
+}
+#main p:has(audio) a {
+    display: inline-block;
+}
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+#left h3, #main h3:not(.title) {
+    font-weight: bold;
+    margin-top: 0.75rem;
+}
+#left a h3 {
+    color: inherit;
+}
+#left p {
+    line-height: 1.7;
+}
+#main > ul:not(.minutes-index) li {
+    line-height: 1.45;
+    padding-block: 0.2rem;
+}
+#main > ul:not(.minutes-index) li:hover {
+    background-color: #faf7f2;
+}
+.lyrics p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    padding-bottom: 0.75rem;
 }
 #footer {
 	clear:both;
 	font-size:12px;
 }
 .right {
-	color:gray;
+	color:#625d58;
 	background-color:#FFFFFF;
 	float:right;
 	font-size:100%;
 	margin-top:5px;
 }
 .left {
-	color:gray;
+	color:#625d58;
 	background-color:#FFFFFF;
 	float:left;
 	font-size:100%;
@@ -137,11 +168,11 @@ a:hover {
 }
 
 audio {
-	filter: sepia(20%) saturate(70%) grayscale(1) contrast(99%) invert(12%);
-	width: 250px;
-	height: 20px;
-	border:0;
-	margin-left:15px;
+    display: block;
+    width: 100%;
+    max-width: 25rem;
+    height: 40px;
+    margin: 0.5rem 0;
 }
 
 @media (max-width: 700px) {
@@ -178,14 +209,6 @@ audio {
     #footer .left,
     #footer .right {
         float: none;
-    }
-
-    audio {
-        display: block;
-        width: 100%;
-        max-width: 25rem;
-        height: 40px;
-        margin: 0.5rem 0;
     }
 
     p, ul, ol {
