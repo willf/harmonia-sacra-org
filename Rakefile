@@ -1,5 +1,6 @@
 require 'rubygems'
 require 'erb'
+require 'cgi'
 require 'csv'
 require 'rexml/document'
 require 'rake'
@@ -630,6 +631,7 @@ task :site => ['alt_title_index.html',
          'minutes.html', 
          'page_index.html', 
          'title_index.html',
+         *Dir['lyrics/*.txt'],
          'templates/tune_body.erb', 
          'templates/footer.erb', 
          'templates/header.erb',
