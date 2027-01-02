@@ -1,34 +1,37 @@
-/* Minutes archive and individual minutes only. */
-:root {
-  --minutes-ink: #272727;
-  --minutes-muted: #585858;
-  --minutes-link: #254f70;
-  --minutes-rule: #dfdfdc;
-  --minutes-hover: #f5f6f6;
+/* Minutes archive */
+.minutes-home {
+  display: none;
 }
 
-body {
-  color: var(--minutes-ink);
-  font-size: 16px;
+.minutes-index {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1rem;
 }
 
-#container {
-  box-sizing: border-box;
+.minutes-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
 }
 
-a {
-  color: var(--minutes-link);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+.minutes-date {
+  flex: 0 0 10rem;
 }
 
-a:hover {
-  color: var(--minutes-link);
+.minutes-location {
+  color: #514942;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--minutes-link);
-  outline-offset: 3px;
+.minutes-submit {
+  padding: 0;
+}
+
+/* Individual records */
+.minutes-detail #container {
+  max-width: 43rem;
+  padding-bottom: 2rem;
 }
 
 .minutes-back a,
@@ -36,172 +39,31 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  box-sizing: border-box;
-  font-size: 0.95rem;
-  line-height: 1.4;
 }
 
-/* A modest, single-column reading layout for the historical minutes. */
-.minutes-detail #container {
-  width: calc(100% - 2.25rem);
-  max-width: 43rem;
-  padding: 0.75rem 0 2rem;
-  overflow-wrap: break-word;
+.minutes-heading {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid silver;
+  margin-bottom: 1rem;
 }
 
-.minutes-detail .minutes-heading {
-  text-align: center;
-  margin: 1rem 0 1.5rem;
-  padding: 0.85rem 0 1.3rem;
-  border-bottom: 1px solid var(--minutes-rule);
+.minutes-heading p {
+  color: #514942;
+  padding: 0.2rem 0;
 }
 
-.minutes-detail .minutes-heading h1 {
-  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2rem);
-  font-weight: 400;
-  line-height: 1.2;
-  margin: 0.45rem 0;
+.minutes-record > p {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  padding: 0 0 0.85rem;
 }
 
-.minutes-detail .minutes-heading p {
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--minutes-muted);
-  padding: 0;
-  margin: 0.3rem 0;
-}
-
-.minutes-detail .minutes-record > p {
-  font-size: clamp(1.0625rem, 1rem + 0.18vw, 1.125rem);
-  line-height: 1.65;
-  color: var(--minutes-ink);
-  padding: 0;
-  margin: 0 0 1.1em;
-}
-
-.minutes-detail .minutes-back-bottom {
-  border-top: 1px solid var(--minutes-rule);
-  margin-top: 1.5rem;
-  padding-top: 0.5rem;
-}
-
-/* The existing site navigation remains available on the archive page. */
-body:not(.minutes-detail) #container {
-  width: calc(100% - 2.25rem);
-  max-width: 62rem;
-  padding: 1rem 0 2rem;
-  display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
-  grid-template-areas: "header header" "sidebar main" "footer footer";
-  gap: 1rem 1.5rem;
-}
-
-body:not(.minutes-detail) #header {
-  grid-area: header;
-  padding: 0;
-}
-
-body:not(.minutes-detail) #header h1 {
-  font-size: clamp(1.65rem, 1.4rem + 1.4vw, 2.25rem);
-  line-height: 1.2;
-  margin: 0 0 1rem;
-}
-
-body:not(.minutes-detail) #header h2,
-body:not(.minutes-detail) #header br {
-  display: none;
-}
-
-body:not(.minutes-detail) #left {
-  grid-area: sidebar;
-  float: none;
-  width: auto;
-  font-size: 0.95rem;
-}
-
-body:not(.minutes-detail) #main {
-  grid-area: main;
-  margin: 0;
-  min-width: 0;
-  padding: 0 0 0 1.25rem;
-  border-left: 1px solid var(--minutes-rule);
-}
-
-body:not(.minutes-detail) #footer {
-  grid-area: footer;
-  clear: none;
-}
-
-.minutes-home {
-  display: none;
-}
-
-.minutes-index {
-  list-style: none;
-  margin: 0 0 1.5rem;
-  padding: 0;
-}
-
-.minutes-index li {
-  border-bottom: 1px solid var(--minutes-rule);
-}
-
-.minutes-index li:first-child {
-  border-top: 1px solid var(--minutes-rule);
-}
-
-.minutes-index a {
-  display: flex;
-  align-items: baseline;
-  gap: 0.8rem;
-  box-sizing: border-box;
-  min-height: 44px;
-  padding: 0.65rem 0.5rem;
-  line-height: 1.45;
-  text-decoration: none;
-}
-
-.minutes-index a:hover,
-.minutes-index a:focus-visible {
-  background-color: var(--minutes-hover);
-}
-
-.minutes-date {
-  flex: 0 0 11.2rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-.minutes-location {
-  color: var(--minutes-muted);
-}
-
-.minutes-submit {
-  padding: 0;
-  color: var(--minutes-muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
+.minutes-back-bottom {
+  border-top: 1px solid silver;
+  margin-top: 0.5rem;
 }
 
 @media (max-width: 700px) {
-  body:not(.minutes-detail) #container {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "header" "main" "sidebar" "footer";
-    gap: 0.75rem;
-  }
-
-  body:not(.minutes-detail) #main {
-    padding: 0;
-    border-left: 0;
-  }
-
-  body:not(.minutes-detail) #left {
-    border-top: 1px solid var(--minutes-rule);
-    padding-top: 0.75rem;
-  }
-
   .minutes-home {
     display: block;
     margin-bottom: 0.5rem;
@@ -209,17 +71,11 @@ body:not(.minutes-detail) #footer {
 
   .minutes-index a {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.15rem;
-    padding: 0.75rem 0.25rem;
+    gap: 0.1rem;
+    padding: 0.35rem 0;
   }
 
   .minutes-date {
     flex: auto;
-  }
-
-  body:not(.minutes-detail) #footer .right {
-    float: none;
-    text-align: left;
   }
 }
