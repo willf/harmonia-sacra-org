@@ -39,7 +39,7 @@
 	Comments
    ====================================================== */
 .xml2html div.comment { 
-				white-space: 		pre;
+				white-space: 		pre-wrap;
 			  	color: 				#cc9999;
 	}
 /* ======================================================
@@ -91,3 +91,10 @@
 .xml2html .copyright {
 				font-size:			80%;
 	}
+
+body { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+    .xml2html div.xml2html {
+        margin-left: 0.25em;
+    }
+}

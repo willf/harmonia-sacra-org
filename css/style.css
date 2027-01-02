@@ -15,7 +15,8 @@ html {
 	margin-bottom:1px;
 }
 #container {
-	width: 80%;
+	width: min(calc(100% - 2rem), max(80%, 864px));
+	overflow-wrap: anywhere;
 	margin-right: auto;
 	margin-left: auto;
 	text-align: left;
@@ -123,8 +124,10 @@ a:hover {
 	font-size:100%;
 	margin-top:5px;
 }
-div.tune_image {
-
+.tune_image img {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 .tune_embed {
     height:25px;
@@ -139,4 +142,53 @@ audio {
 	height: 20px;
 	border:0;
 	margin-left:15px;
+}
+
+@media (max-width: 700px) {
+    body {
+        font-size: 16px;
+    }
+
+    body:not(.minutes-detail) #container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #main {
+        margin: 0;
+        padding: 0.75rem 0;
+        border-left: 0;
+    }
+
+    #left {
+        order: 1;
+        width: auto;
+        border-top: 1px solid silver;
+    }
+
+    #left a {
+        display: inline-block;
+        padding: 0.25rem 0;
+    }
+
+    #footer {
+        order: 2;
+    }
+
+    #footer .left,
+    #footer .right {
+        float: none;
+    }
+
+    audio {
+        display: block;
+        width: 100%;
+        max-width: 25rem;
+        height: 40px;
+        margin: 0.5rem 0;
+    }
+
+    p, ul, ol {
+        line-height: 1.45;
+    }
 }

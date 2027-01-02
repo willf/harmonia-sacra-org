@@ -96,7 +96,7 @@ class MinutesTest(unittest.TestCase):
         self.assertIn(template.strip(), published)
 
     @unittest.skipUnless(shutil.which('ruby'), 'Ruby unavailable')
-    def test_head_template_only_changes_minutes_archive(self):
+    def test_head_template_shares_viewport_and_limits_minutes_styles(self):
         # Render the actual shared ERB template for two different page types.
         code = """
 require 'erb'
@@ -110,13 +110,11 @@ puts ERB.new(File.read('templates/head.erb')).result(binding)
                     ['ruby', '-e', code, filename], cwd=ROOT, text=True)
                 page = MinutesHTML(rendered)
                 links = [a.get('href') for a in page.attributes('link')]
+                self.check_viewport(page)
                 if filename == 'minutes.html':
-                    self.check_viewport(page)
                     self.assertIn('css/minutes.css', links)
                 else:
                     self.assertNotIn('css/minutes.css', links)
-                    self.assertFalse(any(m.get('name') == 'viewport'
-                                         for m in page.attributes('meta')))
 
 
 if __name__ == '__main__':
