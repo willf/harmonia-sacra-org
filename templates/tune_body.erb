@@ -7,7 +7,8 @@
 </p>
 <div class='tune_image'>
   <a href="<%= tune_image %>">
-    <img src="<%= tune_image %>" width="680px"></a>
+    <% width, height = tune_image_dimensions %>
+    <img src="<%= tune_image %>" width="<%= width %>" height="<%= height %>"></a>
   </div>
 <% lyrics_path = "lyrics/#{File.basename(@filename, '.html')}.txt" %>
 <% if File.file?(sf(lyrics_path)) %>

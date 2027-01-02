@@ -517,6 +517,10 @@ class TunePage < HSPage
   def tune_image
     finess_page("hs_tune_images/#{@tune_page}.png")
   end
+  def tune_image_dimensions
+    # PNG's IHDR starts with two big-endian 32-bit dimensions.
+    File.binread(sf(tune_image), 8, 16).unpack('NN')
+  end
   def tune_4
     finess_page("hs_4_pdf/#{@tune_page}.pdf")
   end
