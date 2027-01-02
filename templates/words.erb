@@ -1,0 +1,43 @@
+<% if @letter %>
+<p><a href="word_index.html">← All words</a></p>
+<% else %>
+<label id="word-search" hidden>
+  Word starting with
+  <input id="word-filter" type="search" autocomplete="off" spellcheck="false" />
+</label>
+<p>Type to include common words in your search. Counts include repeated words on the same line.</p>
+<% end %>
+<label id="common-toggle" hidden><input type="checkbox" id="show-common" /> Show common words</label>
+<nav class="alphabet" aria-label="Browse by initial">
+<% @groups.each_key do |letter| %>
+  <a href="<%= @letter ? "word_index_#{letter}.html" : '' %>#letter-<%= letter %>"><%= letter.upcase %></a>
+<% end %>
+</nav>
+<% if @letter %>
+<div id="letter-<%= @letter %>">
+<% @groups.fetch(@letter).each do |word| %>
+<section<%= common(word) %> id="word-<%= word %>">
+<h2><%= word %> (<%= @entries[word].sum(&:last) %>)</h2>
+<ul class="matches">
+<% @entries[word].each do |page, title, line, _count| %>
+  <li><span><%= highlight(line, word) %></span> <a href="<%= page %>.html#lyrics"><%= CGI.escapeHTML(title) %> · <%= page %></a></li>
+<% end %>
+</ul>
+<p><a href="word_index.html#letter-<%= @letter %>">Back to <%= @letter.upcase %></a></p>
+</section>
+<% end %>
+</div>
+<% else %>
+<p id="no-words" role="status" hidden>No matching words. Try a shorter spelling or clear the filter.</p>
+<% @groups.each do |letter, words| %>
+<section class="word-group">
+<h2 id="letter-<%= letter %>"><%= letter.upcase %></h2>
+<ul class="words">
+<% words.each do |word| %>
+  <li<%= common(word) %>><a href="word_index_<%= letter %>.html#word-<%= word %>"><%= word %></a> (<%= @entries[word].sum(&:last) %>)</li>
+<% end %>
+</ul>
+</section>
+<% end %>
+<% end %>
+<script src="word_index.js"></script>

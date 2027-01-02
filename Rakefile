@@ -237,6 +237,8 @@ class FirstIndexPage < HSPage
   end
 end 
 
+require_relative 'word_index'
+
 class MinutesPage < HSPage
   def initialize 
     @title = 'Minutes of Harmonia Sacra Singings'
@@ -544,6 +546,7 @@ def make_site
   TitleIndexPage.new.gen
   AltTitleIndexPage.new.gen
   FirstIndexPage.new.gen
+  WordIndex.generate
   PageNumberIndexPage.new.gen
   AuthorIndexPage.new.gen
   ComposerIndexPage.new.gen
@@ -623,8 +626,13 @@ file 'minutes.html' => ['templates/minutes_body.erb', 'templates/footer.erb', 't
 end
 
 
+desc "Build the lyric concordance"
+task :words do
+  WordIndex.generate
+end
+
 desc "Site"
-task :site => ['alt_title_index.html', 
+task :site => [:words, 'alt_title_index.html',
          'author_index.html', 
          'composer_index.html', 
          'copyright.html', 

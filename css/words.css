@@ -1,0 +1,85 @@
+#word-search, #common-toggle {
+  margin: 0.25rem 1rem 0.5rem 0;
+}
+
+#word-filter {
+  font: inherit;
+  width: min(15rem, 100%);
+  padding: 0.4rem;
+  border: 1px solid #82756b;
+}
+
+.alphabet:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0.75rem 0;
+  border-block: 1px solid silver;
+}
+
+.alphabet a {
+  padding: 0.5rem;
+}
+
+.hide-common .common {
+  display: none;
+}
+
+#main .words, #main .matches {
+  padding: 0;
+  list-style: none;
+}
+
+.words {
+  columns: 11rem;
+  color: #514942;
+}
+
+.words li {
+  break-inside: avoid;
+}
+
+#main .words a {
+  display: inline-block;
+  padding-block: 0.18rem;
+}
+
+#main section {
+  scroll-margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#main .matches li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid #eee9e4;
+}
+
+.matches a {
+  flex: 0 0 36%;
+  text-align: right;
+  font-size: 0.875rem;
+}
+
+.matches mark {
+  background: #f8e6bd;
+  color: inherit;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  #main .matches li {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .matches a {
+    flex: auto;
+    text-align: left;
+  }
+
+  #word-search:not([hidden]), #common-toggle:not([hidden]) {
+    display: block;
+  }
+}
