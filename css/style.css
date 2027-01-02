@@ -1,7 +1,7 @@
 body {
 	/* font-family:arial, verdana, helvetica, sans-serif; */
 	font-family: Georgia, 'Times New Roman', Times, serif;
-	font-size:14px;
+	font-size:1rem;
 	color: #292521;
 	background-color:#FFFFFF
 }
@@ -67,7 +67,7 @@ h2.title {
 }
 h3 {
 	color:#333333;
-	font-size:15px;
+	font-size:1rem;
 	text-align:left;
 	font-weight:300;
 	padding:5px;
@@ -91,7 +91,7 @@ h3.title {
 p {
 	color: inherit;
 	background-color:#FFFFFF;
-	line-height:20px;
+	line-height:1.35;
 	padding:5px;
 }
 p.subtitle {
@@ -100,7 +100,7 @@ p.subtitle {
 ul, ol {
 	color: inherit;
 	background-color:#FFFFFF;
-	line-height: 18px;
+	line-height: 1.35;
 	padding:15px;
 }
 a {
@@ -111,7 +111,7 @@ a:hover, a:focus-visible, #main p a {
     text-decoration: underline;
 }
 #main p:has(audio) {
-    line-height: 1.75;
+    line-height: 1.5;
     text-wrap: balance;
 }
 #main p:has(audio) a {
@@ -129,19 +129,19 @@ a:focus-visible {
     color: inherit;
 }
 #left p {
-    line-height: 1.7;
+    line-height: 1.4;
 }
 #main > ul:not(.minutes-index) li {
-    line-height: 1.45;
-    padding-block: 0.2rem;
+    line-height: 1.3;
+    padding-block: 0.1rem;
 }
 #main > ul:not(.minutes-index) li:hover {
     background-color: #faf7f2;
 }
 .lyrics p {
     font-size: 1.0625rem;
-    line-height: 1.5;
-    padding-bottom: 0.75rem;
+    line-height: 1.3;
+    padding-bottom: 0.6rem;
 }
 #footer {
 	clear:both;
@@ -182,10 +182,6 @@ audio {
 }
 
 @media (max-width: 700px) {
-    body {
-        font-size: 16px;
-    }
-
     body:not(.minutes-detail) #container {
         display: flex;
         flex-direction: column;
@@ -215,9 +211,5 @@ audio {
     #footer .left,
     #footer .right {
         float: none;
-    }
-
-    p, ul, ol {
-        line-height: 1.45;
     }
 }
